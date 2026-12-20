@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio profesional Raja Akhdan Manan — Teknisi dan General Affair.">
+  <meta name="theme-color" content="#0b1728">
+  <title>Raja Akhdan Manan | Technician & General Affair</title>
+  <style>
+    :root {
+      --navy: #0b1728; --navy-2: #11243a; --blue: #2d78bd;
+      --cyan: #58c4d7; --ink: #172536; --muted: #657487;
+      --paper: #f4f7fa; --white: #fff; --line: #dce4ec;
+      --shadow: 0 18px 50px rgba(11, 23, 40, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(11,23,40,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: white; font-weight: 800; letter-spacing: .08em; font-size: .88rem; }
+    .brand span { color: var(--cyan); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: #d7e2ef; font-size: .88rem; }
+    .navlinks a:hover { color: var(--cyan); }
+    .menu { display: none; color: white; border: 1px solid #496078; border-radius: 8px; background: transparent; padding: 8px 12px; }
+    .hero { position: relative; overflow: hidden; color: white; background: linear-gradient(118deg, #0b1728 0%, #112d49 68%, #164866 100%); padding: 96px 0 88px; }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(88,196,215,.18); transform: rotate(35deg); pointer-events:none; }
+    .hero:before { width:420px;height:420px;right:-110px;top:-170px; }
+    .hero:after { width:300px;height:300px;right:15px;top:-110px; }
+    .hero-grid { display:grid; grid-template-columns: 1.5fr .8fr; gap:60px; align-items:center; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:#a9dce8; text-transform:uppercase; letter-spacing:.17em; font-size:.72rem; font-weight:800; }
+    .eyebrow:before { content:""; width:28px; height:2px; background:var(--cyan); }
+    h1 { font-size:clamp(2.5rem, 6vw, 4.7rem); line-height:1.06; letter-spacing:-.045em; margin:18px 0 14px; }
+    .role { color:#b9d6e8; font-size:clamp(1.05rem,2vw,1.35rem); font-weight:600; }
+    .hero p { max-width:650px; color:#d0dbe7; font-size:1.03rem; margin:22px 0 30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 19px; border-radius:7px; font-weight:750; font-size:.9rem; transition:.2s; }
+    .btn-primary { color:#071726; background:var(--cyan); }
+    .btn-primary:hover { background:#8ce0ec; transform:translateY(-2px); }
+    .btn-outline { color:white; border:1px solid rgba(255,255,255,.35); }
+    .btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+    .hero-card { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07); border-radius:14px; padding:25px; box-shadow:0 18px 50px rgba(0,0,0,.12); }
+    .hero-card .small { color:#9db5c9; text-transform:uppercase; letter-spacing:.13em; font-size:.68rem; font-weight:800; }
+    .hero-card strong { display:block; color:white; font-size:1.1rem; margin:5px 0 18px; }
+    .hero-card hr { border:0; border-top:1px solid rgba(255,255,255,.15); margin:17px 0; }
+    .hero-card p { margin:0; font-size:.9rem; color:#d0dbe7; }
+    section { padding:82px 0; }
+    .section-head { margin-bottom:34px; max-width:720px; }
+    .kicker { color:var(--blue); text-transform:uppercase; font-size:.72rem; letter-spacing:.16em; font-weight:850; }
+    h2 { margin:8px 0 10px; color:var(--navy); font-size:clamp(1.8rem,4vw,2.55rem); letter-spacing:-.035em; line-height:1.15; }
+    .section-head p { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:28px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:12px; padding:28px; box-shadow:var(--shadow); }
+    .panel p { margin:0; color:#536274; }
+    .facts { display:grid; gap:15px; }
+    .fact { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding-bottom:12px; font-size:.91rem; }
+    .fact:last-child { border:0; padding:0; }
+    .fact span:first-child { color:var(--muted); }
+    .fact strong { text-align:right; color:var(--navy); }
+    .skills { background:#eaf0f5; }
+    .skill-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .skill { background:white; border:1px solid #dce5ed; border-radius:10px; padding:20px; min-height:138px; }
+    .skill .num { color:var(--blue); font-size:.72rem; font-weight:850; letter-spacing:.12em; }
+    .skill h3 { color:var(--navy); font-size:1rem; margin:12px 0 5px; line-height:1.3; }
+    .skill p { color:var(--muted); font-size:.82rem; margin:0; }
+    .experience-grid { display:grid; grid-template-columns:230px 1fr; gap:30px; }
+    .timeline-label { border-left:3px solid var(--cyan); padding-left:18px; }
+    .timeline-label strong { display:block; color:var(--navy); font-size:1.05rem; }
+    .timeline-label span { color:var(--muted); font-size:.88rem; }
+    .experience-card { background:white; border:1px solid var(--line); border-radius:12px; padding:28px; box-shadow:var(--shadow); }
+    .experience-card h3 { margin:0 0 4px; color:var(--navy); font-size:1.25rem; }
+    .experience-card .sub { color:var(--blue); font-weight:700; font-size:.9rem; margin-bottom:18px; }
+    .task-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+    .task { background:#f4f7fa; border-radius:8px; padding:14px; color:#526174; font-size:.9rem; }
+    .task b { display:block; color:var(--navy); margin-bottom:4px; }
+    .approach { background:var(--navy); color:white; }
+    .approach h2 { color:white; }
+    .approach .section-head p { color:#b7c6d5; }
+    .approach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .approach-item { padding:24px; border:1px solid rgba(255,255,255,.16); border-radius:10px; background:rgba(255,255,255,.045); }
+    .approach-item span { color:var(--cyan); font-size:.75rem; font-weight:850; letter-spacing:.12em; }
+    .approach-item h3 { margin:10px 0 7px; font-size:1.08rem; }
+    .approach-item p { color:#bac9d8; font-size:.9rem; margin:0; }
+    .education-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .education-card { background:white; border:1px solid var(--line); border-radius:12px; padding:24px; box-shadow:var(--shadow); }
+    .education-card h3 { margin:0 0 7px; color:var(--navy); font-size:1.08rem; }
+    .education-card p { margin:0 0 14px; color:var(--muted); font-size:.9rem; }
+    .info-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
+    .info-link { display:inline-flex; align-items:center; gap:7px; border:1px solid #cbd8e4; border-radius:7px; padding:9px 12px; color:var(--navy); font-size:.83rem; font-weight:750; }
+    .info-link:hover { border-color:var(--blue); color:var(--blue); }
+    .link-icon { width:17px; height:17px; flex:0 0 17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .pdf-icon { color:#c53b3b; }
+    .contact-item { display:flex; align-items:center; gap:13px; }
+    .contact-icon { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; }
+    .contact-icon svg { width:27px; height:27px; display:block; }
+    .contact-copy { min-width:0; }
+    .wa-icon { color:#20b968; }
+    .instagram-icon { color:#c13584; }
+    .domicile-icon { color:#4285f4; }
+    .company-name { color:var(--navy); text-decoration:underline; text-decoration-color:var(--cyan); text-underline-offset:4px; }
+    .company-note { margin-top:14px; color:var(--muted); font-size:.82rem; }
+    .contact { background:#eaf0f5; }
+    .contact-card { display:grid; grid-template-columns:1.1fr .9fr; gap:30px; background:white; padding:34px; border-radius:14px; border:1px solid var(--line); box-shadow:var(--shadow); }
+    .contact-card h2 { margin-top:0; }
+    .contact-list { display:grid; gap:15px; align-content:center; }
+    .contact-item { padding:13px 15px; border-radius:8px; background:#f4f7fa; }
+    .contact-item small { display:block; color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+    .contact-item a, .contact-item strong { color:var(--navy); font-weight:750; overflow-wrap:anywhere; }
+    footer { background:#071321; color:#9eafc1; padding:24px 0; font-size:.82rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:850px) {
+      .hero-grid,.about-grid,.contact-card { grid-template-columns:1fr; }
+      .hero-grid { gap:35px; }
+      .hero-card { max-width:520px; }
+      .skill-grid { grid-template-columns:repeat(2,1fr); }
+      .experience-grid { grid-template-columns:1fr; gap:16px; }
+      .approach-grid { grid-template-columns:1fr; }
+      .education-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:620px) {
+      .wrap { width:min(100% - 30px,1120px); }
+      .nav { min-height:64px; }
+      .menu { display:block; }
+      .navlinks { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 22px 22px; background:var(--navy); flex-direction:column; align-items:flex-start; gap:16px; border-top:1px solid rgba(255,255,255,.1); }
+      .navlinks.open { display:flex; }
+      .hero { padding:70px 0 65px; }
+      section { padding:62px 0; }
+      .skill-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .skill { padding:15px; min-height:145px; }
+      .task-grid { grid-template-columns:1fr; }
+      .panel,.experience-card,.contact-card { padding:22px; }
+      .education { align-items:flex-start; flex-direction:column; gap:5px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">portofolio<span>.</span>raja</a>
+    <button class="menu" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    <nav class="navlinks" id="navLinks" aria-label="Navigasi utama">
+      <a href="#about">Profil</a><a href="#skills">Kompetensi</a><a href="#experience">Pengalaman</a><a href="#approach">Cara Kerja</a><a href="#contact">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Professional Portfolio</div>
+        <h1>Raja Akhdan<br>Manan</h1>
+        <div class="role">Technician &amp; General Affair</div>
+        <p>Profesional dengan pengalaman di bidang teknisi dan General Affair di lingkungan perusahaan kontraktor telekomunikasi. Terbiasa mendukung kegiatan pemeliharaan perangkat, pemeriksaan teknis, pelaporan pekerjaan, serta operasional perusahaan.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#experience">Lihat Pengalaman <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#contact">Hubungi Saya</a>
+          <a class="btn btn-outline" href="./CV_Raja_Akhdan_Manan.pdf" target="_blank" rel="noopener">Lihat CV PDF</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="small">Professional Focus</div>
+        <strong>Maintenance &amp; Operational Support</strong>
+        <p>Pelaksanaan pekerjaan secara mandiri maupun bersama tim, dengan fokus pada ketelitian, keselamatan kerja, dan dokumentasi.</p>
+        <hr>
+        <div class="small">Experience</div>
+        <strong>September 2018 – Sekarang</strong>
+        <p>PT Telnusa Intrakom</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">01 / Profil</div><h2>Tentang Saya</h2><p>Ringkasan profesional dan informasi dasar.</p></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>Saya memiliki pengalaman sebagai Teknisi dan Staff General Affair di lingkungan Telnusa sejak September 2018. Dalam pekerjaan, saya terbiasa melaksanakan kegiatan maintenance, melakukan pemeriksaan perangkat dan instalasi pendukung, menyusun laporan pekerjaan, serta membantu kebutuhan operasional perusahaan. Saya mampu bekerja secara mandiri maupun dalam tim, memiliki kemampuan adaptasi yang baik, dan terbiasa dengan mobilitas kerja yang tinggi.</p>
+        </div>
+        <div class="panel facts">
+          <div class="fact"><span>Nama</span><strong>Raja Akhdan Manan</strong></div>
+          <div class="fact"><span>Domisili</span><strong>Jakarta Timur</strong></div>
+          <div class="fact"><span>Bidang</span><strong>Teknisi &amp; General Affair</strong></div>
+          <div class="fact"><span>Pengalaman</span><strong>September 2018–sekarang</strong></div>
+          <div class="fact"><span>Pendidikan</span><strong>Pendidikan Kesetaraan</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">02 / Technical Capability</div><h2>Kompetensi &amp; Keahlian</h2><p>Kompetensi teknis yang mendukung pekerjaan pemeliharaan dan pemeriksaan perangkat.</p></div>
+      <div class="skill-grid">
+        <article class="skill"><div class="num">01 / MAINTENANCE</div><h3>Preventive Maintenance</h3><p>Pemeliharaan berkala untuk mendukung kondisi dan keandalan perangkat.</p></article>
+        <article class="skill"><div class="num">02 / MAINTENANCE</div><h3>Corrective Maintenance</h3><p>Penanganan dan tindak lanjut atas kondisi perangkat yang memerlukan perbaikan.</p></article>
+        <article class="skill"><div class="num">03 / TECHNICAL</div><h3>Troubleshooting</h3><p>Identifikasi awal gangguan dan pemeriksaan untuk membantu menemukan penyebab masalah.</p></article>
+        <article class="skill"><div class="num">04 / ELECTRICAL</div><h3>Pengukuran Listrik</h3><p>Melakukan pengukuran parameter listrik sesuai kebutuhan pekerjaan.</p></article>
+        <article class="skill"><div class="num">05 / INSPECTION</div><h3>Pemeriksaan Kabel &amp; Konektor</h3><p>Pemeriksaan kondisi fisik dan sambungan kabel maupun konektor.</p></article>
+        <article class="skill"><div class="num">06 / POWER SYSTEM</div><h3>Pemeriksaan Baterai &amp; Rectifier</h3><p>Inspeksi kondisi perangkat pendukung sistem catu daya.</p></article>
+        <article class="skill"><div class="num">07 / INSPECTION</div><h3>Inspeksi Perangkat</h3><p>Pemeriksaan kondisi perangkat berdasarkan kebutuhan dan lingkup pekerjaan.</p></article>
+        <article class="skill"><div class="num">08 / REPORTING</div><h3>Laporan Pekerjaan</h3><p>Penyusunan dokumentasi dan laporan hasil pelaksanaan pekerjaan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">03 / Career</div><h2>Pengalaman Kerja</h2><p>Pengalaman profesional di bidang teknis dan dukungan operasional.</p></div>
+      <div class="experience-grid">
+        <div class="timeline-label"><strong>September 2018</strong><span>– Sekarang</span></div>
+        <article class="experience-card">
+          <h3>PT Telnusa Intrakom</h3>
+          <div class="sub">Teknisi &amp; Staff General Affair · September 2018 – Sekarang</div>
+          <div class="info-links">
+            <a class="info-link" href="https://www.google.com/maps/search/?api=1&amp;query=PT+Telnusa+Intrakom+Ruko+Puri+Sentra+Niaga+Kalimalang+Jakarta" target="_blank" rel="noopener noreferrer"><svg class="link-icon maps-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Lihat lokasi kantor</a>
+            <a class="info-link" href="./Surat_Keterangan_Kerja_Raja_Akhdan_Manan.pdf" target="_blank" rel="noopener noreferrer"><svg class="link-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M8 15h8M8 18h6"/></svg> Surat Keterangan Kerja (PDF)</a>
+          </div>
+          <p>Menjalankan pekerjaan teknis dan mendukung aktivitas General Affair serta kebutuhan operasional perusahaan sesuai penugasan.</p>
+          <div class="task-grid">
+            <div class="task"><b>Maintenance Perangkat</b>Melaksanakan kegiatan preventive dan corrective maintenance sesuai kebutuhan pekerjaan.</div>
+            <div class="task"><b>Pemeriksaan Teknis</b>Melakukan troubleshooting serta pemeriksaan kabel, konektor, baterai, rectifier, dan perangkat.</div>
+            <div class="task"><b>Pengukuran &amp; Pelaporan</b>Melakukan pengukuran listrik dan membuat laporan hasil pekerjaan.</div>
+            <div class="task"><b>Dukungan Operasional</b>Membantu pelaksanaan kegiatan operasional perusahaan dan koordinasi pekerjaan sesuai kebutuhan.</div>
+            <div class="task"><b>Kerja Tim &amp; Mandiri</b>Melaksanakan pekerjaan secara mandiri maupun bersama tim.</div>
+            <div class="task"><b>Adaptasi &amp; Mobilitas</b>Beradaptasi dengan lingkungan kerja dan terbiasa menjalankan pekerjaan dengan mobilitas tinggi.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">04 / Work Principles</div><h2>Pendekatan Kerja</h2><p>Prinsip yang menjadi dasar dalam menjalankan tanggung jawab teknis dan operasional.</p></div>
+      <div class="approach-grid">
+        <article class="approach-item"><span>01</span><h3>Teliti &amp; Terstruktur</h3><p>Melakukan pemeriksaan dan menyusun laporan pekerjaan secara sistematis.</p></article>
+        <article class="approach-item"><span>02</span><h3>Kolaboratif</h3><p>Mampu menjalankan tugas secara mandiri maupun berkoordinasi dengan tim.</p></article>
+        <article class="approach-item"><span>03</span><h3>Adaptif</h3><p>Siap menyesuaikan diri dengan kebutuhan pekerjaan dan lingkungan operasional.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">05 / Education</div><h2>Pendidikan</h2></div>
+      <div class="education-grid">
+        <article class="education-card">
+          <h3>Yayasan PKBM YAPIDA Jaticempaka</h3>
+          <p>Pendidikan Kesetaraan</p>
+          <div class="info-links">
+            <a class="info-link" href="https://www.google.com/maps/search/?api=1&amp;query=PKBM+YAPIDA+Jl+Raya+Jatiwaringin+Gang+H+Muhyin+17" target="_blank" rel="noopener noreferrer"><svg class="link-icon maps-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Lihat lokasi pendidikan</a>
+            <a class="info-link" href="./Ijazah_Raja_Akhdan_Manan.pdf" target="_blank" rel="noopener noreferrer"><svg class="link-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M8 15h8M8 18h6"/></svg> Lihat Ijazah (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <div class="kicker">06 / Contact</div>
+          <h2>Mari Terhubung</h2>
+          <p style="color:#657487">Terbuka untuk kesempatan kerja dan kolaborasi profesional di bidang Teknisi, Maintenance, dan General Affair.</p>
+          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=rajaakhdanmnn@gmail.com&su=Kesempatan%20Kerja%20-%20Raja%20Akhdan%20Manan&body=Yth.%20Raja%20Akhdan%20Manan%2C%0A%0ASaya%20menghubungi%20Anda%20terkait%20kesempatan%20kerja.%0A%0ATerima%20kasih.">Kirim Email <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" style="color:#0b1728;border-color:#b8c6d4;margin-top:10px" href="./CV_Raja_Akhdan_Manan.pdf" download="CV_Raja_Akhdan_Manan.pdf">Unduh CV PDF</a>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item"><span class="contact-icon wa-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3.2A12.5 12.5 0 0 0 5.2 22l-1.6 6 6.2-1.6A12.5 12.5 0 1 0 16 3.2Zm0 22.7a10.1 10.1 0 0 1-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10.2 10.2 0 1 1 16 25.9Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.5c.2-.2.2-.4.3-.6s0-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.3 3.2a11.8 11.8 0 0 0 4.6 4c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3Z"/></svg></span><div class="contact-copy"><small>WhatsApp Utama</small><a href="https://wa.me/628138342535?text=Halo%20Raja%2C%20saya%20menghubungi%20Anda%20terkait%20kesempatan%20kerja." target="_blank" rel="noopener noreferrer">0813 8342 535 ↗</a></div></div>
+          <div class="contact-item"><span class="contact-icon wa-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3.2A12.5 12.5 0 0 0 5.2 22l-1.6 6 6.2-1.6A12.5 12.5 0 1 0 16 3.2Zm0 22.7a10.1 10.1 0 0 1-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10.2 10.2 0 1 1 16 25.9Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.5c.2-.2.2-.4.3-.6s0-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.3 3.2a11.8 11.8 0 0 0 4.6 4c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3Z"/></svg></span><div class="contact-copy"><small>WhatsApp Alternatif</small><a href="https://wa.me/6281310186915?text=Halo%20Raja%2C%20saya%20menghubungi%20Anda%20terkait%20kesempatan%20kerja." target="_blank" rel="noopener noreferrer">0813 1018 6915 ↗</a></div></div>
+          <div class="contact-item"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3976b9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div class="contact-copy"><small>Email</small><a href="https://mail.google.com/mail/?view=cm&fs=1&to=rajaakhdanmnn@gmail.com&su=Kesempatan%20Kerja%20-%20Raja%20Akhdan%20Manan&body=Yth.%20Raja%20Akhdan%20Manan%2C%0A%0ASaya%20menghubungi%20Anda%20terkait%20kesempatan%20kerja.%0A%0ATerima%20kasih.">rajaakhdanmnn@gmail.com ↗</a></div></div>
+          <div class="contact-item"><span class="contact-icon instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></span><div class="contact-copy"><small>Instagram</small><a href="https://www.instagram.com/rajaakhdanmanan/" target="_blank" rel="noopener noreferrer">@rajaakhdanmanan ↗</a></div></div>
+          <div class="contact-item"><span class="contact-icon domicile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div class="contact-copy"><small>Domisili</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Jakarta+Timur+Indonesia" target="_blank" rel="noopener noreferrer">Jakarta Timur, Indonesia ↗</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Raja Akhdan Manan. All rights reserved.</span><span>Technician · General Affair · Maintenance</span></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const opened = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(opened));
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
